@@ -1,0 +1,77 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  registrationNumber String   @unique
+  name               String
+  email              String   @unique
+  password           String
+  role               Role     @default(USER)
+  status             String   @default("ACTIVE") // "ACTIVE" or "DISABLED"
+  lastLogin          DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  workoutLogs        WorkoutLog[]
+  foodLogs           FoodLog[]
+  waterLogs          WaterLog[]
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model WorkoutCategory {
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  name      String     @unique
+  exercises Exercise[]
+  createdAt DateTime   @default(now())
+}
+
+model Exercise {
+  id         String          @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  categoryId String          @db.ObjectId
+  category   WorkoutCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime        @default(now())
+}
+
+model WorkoutLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    String   // "COMPLETED" or "SKIPPED"
+  details   String?  // Optional name of exercises completed/skipped
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+}
+
+model FoodLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  foodName  String
+  calories  Int
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+}
+
+model WaterLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amountMl  Int
+  date      DateTime @default(now())
+  createdAt DateTime @default(now())
+}
