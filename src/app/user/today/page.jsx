@@ -201,25 +201,17 @@ function TodayRoutineContent() {
                     return (
                       <div
                         key={w.id}
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          padding: "16px",
-                          backgroundColor: "var(--bg-primary)",
-                          border: "1px solid var(--border-color)",
-                          borderRadius: "8px"
-                        }}
+                        className="today-routine-card"
                       >
                         <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
                           <img src={w.image} alt={w.name} style={{ width: "50px", height: "50px", objectFit: "cover", borderRadius: "6px" }} />
-                          <div>
+                          <div style={{ textAlign: "left" }}>
                             <span style={{ fontWeight: "700", color: "#fff", fontSize: "15px", display: "block" }}>{w.name}</span>
                             <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{w.muscles}</span>
                           </div>
                         </div>
 
-                        <div style={{ display: "flex", gap: "8px" }}>
+                        <div className="today-routine-actions">
                           <button
                             type="button"
                             className="btn-action primary"

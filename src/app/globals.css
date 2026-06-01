@@ -939,6 +939,22 @@ body {
   flex-shrink: 0;
 }
 
+/* Today's Routine Card Styles */
+.today-routine-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.today-routine-actions {
+  display: flex;
+  gap: 8px;
+}
+
 /* Mobile Top Header (hidden on desktop) */
 .mobile-header {
   display: none;
@@ -1148,6 +1164,34 @@ body {
   .tracker-card div[style*="display: grid; grid-template-columns: repeat(4, 1fr)"] {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 8px !important;
+  }
+
+  /* Today's Routine Player Mobile styling */
+  .today-routine-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .today-routine-card div[style*="display: flex; gap: 16px"] {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px !important;
+  }
+
+  .today-routine-actions {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .today-routine-actions button {
+    flex-grow: 1;
+    min-width: 80px;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
   }
 }
 
